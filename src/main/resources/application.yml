@@ -1,1 +1,41 @@
-spring.application.name=SchooLendServer
+spring:
+  application:
+    name: SchooLendServer
+
+  datasource:
+    driver-class-name: com.p6spy.engine.spy.P6SpyDriver
+    url: jdbc:p6spy:mysql://localhost:3306/schoollend?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: root
+    password: Amgfaa289!@
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        highlight_sql: true
+        use_sql_comments: true
+    show-sql: false  # P6Spy로 로깅하므로 false
+    open-in-view: false
+
+  security:
+    user:
+      name: admin
+      password: admin
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+logging:
+  level:
+    com.example.schoolend: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
